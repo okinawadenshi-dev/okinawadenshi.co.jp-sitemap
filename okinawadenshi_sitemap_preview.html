@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>沖縄電子サイトマップ 縦型ビュー</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg: #f5f7fa;
+      --ink: #17202a;
+      --muted: #627186;
+      --line: #d7dee8;
+      --panel: #ffffff;
+      --accent: #0f766e;
+      --accent-soft: #e6f5f3;
+      --warn: #8a5a00;
+      --warn-soft: #fff7df;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(220px, 380px);
+      gap: 16px;
+      align-items: center;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 14px 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .sub {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .search {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid #c9d2df;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    button {
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid #c9d2df;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: #eef2f6;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 18px 0 40px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric,
+    .notice {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 12px 14px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .metric span,
+    .notice {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .notice {
+      margin-bottom: 16px;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    nav {
+      position: sticky;
+      top: 84px;
+      max-height: calc(100vh - 104px);
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 10px;
+    }
+
+    nav a {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 6px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      background: #eef4f7;
+    }
+
+    nav span {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tree {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    section {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .count {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ol {
+      position: relative;
+      margin: 0;
+      padding: 8px 0 8px 38px;
+      list-style: decimal-leading-zero;
+    }
+
+    li {
+      position: relative;
+      padding: 7px 14px 7px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    li::marker {
+      color: #8190a4;
+      font-size: 11px;
+    }
+
+    li + li {
+      border-top: 1px solid #eef2f6;
+    }
+
+    a.url {
+      color: #1d4f91;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    a.url:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .error {
+      white-space: pre-wrap;
+      border: 1px solid #f3b4b4;
+      border-radius: 8px;
+      background: #fff1f1;
+      color: #9f1d1d;
+      padding: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .bar,
+      .layout,
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        position: static;
+        max-height: none;
+      }
+    }
+  </style>
+  <!-- noindex -->
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div>
+        <h1>沖縄電子サイトマップ 縦型ビュー</h1>
+        <div class="sub">元データ: okinawadenshi_sitemap_filtered.mmd</div>
+      </div>
+      <div class="search">
+        <input id="filter" type="search" placeholder="URL・sitemap名で絞り込み">
+        <button id="clear" type="button">クリア</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="summary" aria-label="集計">
+      <div class="metric">
+        <strong id="sitemapCount">-</strong>
+        <span>対象 sitemap</span>
+      </div>
+      <div class="metric">
+        <strong id="urlCount">-</strong>
+        <span>対象 URL</span>
+      </div>
+      <div class="metric">
+        <strong>4</strong>
+        <span>除外 sitemap</span>
+      </div>
+    </div>
+
+    <div class="notice">
+      除外: attachment-sitemap.xml / attachment-sitemap2.xml / post_tag-sitemap.xml / post-sitemap.xml
+    </div>
+
+    <div class="layout">
+      <nav id="nav" aria-label="sitemap一覧"></nav>
+      <div id="tree" class="tree"></div>
+    </div>
+  </main>
+
+  <script>
+    const sourceFile = "./okinawadenshi_sitemap_filtered.mmd";
+    const filter = document.getElementById("filter");
+    const clear = document.getElementById("clear");
+    const nav = document.getElementById("nav");
+    const tree = document.getElementById("tree");
+    const sitemapCount = document.getElementById("sitemapCount");
+    const urlCount = document.getElementById("urlCount");
+
+    function parseMermaid(source) {
+      const groupById = new Map();
+      const urlByNodeId = new Map();
+
+      for (const line of source.split(/\r?\n/)) {
+        const groupMatch = line.match(/root\s+-->\s+(s\d+)\["(.+?) \((\d+)\)"\]/);
+        if (groupMatch) {
+          groupById.set(groupMatch[1], {
+            id: groupMatch[1],
+            name: groupMatch[2],
+            expectedCount: Number(groupMatch[3]),
+            items: []
+          });
+          continue;
+        }
+
+        const itemMatch = line.match(/(s\d+)\s+-->\s+(u\d+_\d+)\["(.+?)"\]/);
+        if (itemMatch && groupById.has(itemMatch[1])) {
+          groupById.get(itemMatch[1]).items.push({
+            id: itemMatch[2],
+            path: itemMatch[3],
+            url: ""
+          });
+          continue;
+        }
+
+        const clickMatch = line.match(/click\s+(u\d+_\d+)\s+"([^"]+)"/);
+        if (clickMatch) {
+          urlByNodeId.set(clickMatch[1], clickMatch[2]);
+        }
+      }
+
+      const groups = [...groupById.values()];
+      for (const group of groups) {
+        for (const item of group.items) {
+          item.url = urlByNodeId.get(item.id) || item.path;
+        }
+      }
+      return groups;
+    }
+
+    function render(groups) {
+      sitemapCount.textContent = groups.length.toLocaleString("ja-JP");
+      urlCount.textContent = groups.reduce((sum, group) => sum + group.items.length, 0).toLocaleString("ja-JP");
+
+      nav.replaceChildren();
+      tree.replaceChildren();
+
+      for (const group of groups) {
+        const navLink = document.createElement("a");
+        navLink.href = `#${group.id}`;
+        navLink.innerHTML = `<b>${group.name}</b><span>${group.items.length}</span>`;
+        nav.append(navLink);
+
+        const section = document.createElement("section");
+        section.id = group.id;
+        section.dataset.search = `${group.name} ${group.items.map((item) => `${item.path} ${item.url}`).join(" ")}`.toLowerCase();
+
+        const head = document.createElement("div");
+        head.className = "section-head";
+        head.innerHTML = `<h2>${group.name}</h2><span class="count">${group.items.length} URL</span>`;
+
+        const list = document.createElement("ol");
+        for (const item of group.items) {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.className = "url";
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = item.path;
+          li.append(a);
+          list.append(li);
+        }
+
+        section.append(head, list);
+        tree.append(section);
+      }
+    }
+
+    function applyFilter() {
+      const term = filter.value.trim().toLowerCase();
+      for (const section of tree.querySelectorAll("section")) {
+        section.classList.toggle("hidden", term.length > 0 && !section.dataset.search.includes(term));
+      }
+    }
+
+    clear.addEventListener("click", () => {
+      filter.value = "";
+      applyFilter();
+      filter.focus();
+    });
+    filter.addEventListener("input", applyFilter);
+
+    fetch(sourceFile, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Mermaidファイルを読み込めませんでした: ${response.status}`);
+        }
+        return response.text();
+      })
+      .then((source) => render(parseMermaid(source)))
+      .catch((error) => {
+        tree.innerHTML = [
+          '<div class="error">',
+          '表示に失敗しました。\\n\\n',
+          String(error).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[char])),
+          '\\n\\nローカルHTTPサーバー経由で開いてください。\\n例: python3 -m http.server 8765',
+          '</div>'
+        ].join("");
+      });
+  </script>
+</body>
+</html>
