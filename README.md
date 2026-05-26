@@ -1,0 +1,1 @@
+# okinawadenshi.co.jp-sitemap
